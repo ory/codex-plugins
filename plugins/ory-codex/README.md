@@ -101,6 +101,10 @@ npx -y -p @ory/codex ory-codex permissions   # native allowed/blocked state and 
 
 Then a denied tool is actually blocked and Codex shows why.
 
+### Sub-agents
+
+Codex fires `SubagentStart` and `SubagentStop` inside a thread started with `spawn_agent`, and adds that thread's `agent_id` to every hook fired there. The plugin registers the thread as a sub-agent of the session at `SubagentStart`, and checks and records the thread's tool calls as that sub-agent. A thread spawned by another thread is registered as a sub-agent of the same session. Codex versions without `SubagentStart` register no sub-agent identity.
+
 ## Connect to Ory Agent Security
 
 <!-- BEGIN GENERATED connect -->
